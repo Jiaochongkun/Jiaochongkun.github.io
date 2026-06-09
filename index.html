@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行走边关——寻访滇西抗战红色遗址</title>
+    <style>
+        /* 全局样式初始化 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", SimSun, sans-serif;
+        }
+        :root {
+            --main-red: #c81623;
+            --dark-red: #a0101c;
+            --light-gray: #f5f5f5;
+            --text-gray: #666;
+            --card-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            --hover-shadow: 0 8px 25px rgba(200,22,35,0.2);
+            --transition-base: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        body {
+            background-color: var(--light-gray);
+            color: #333;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        /* 全局呼吸动画（页面闲置柔和动效） */
+        @keyframes breathe {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.002); }
+        }
+        body {
+            animation: breathe 8s ease-in-out infinite;
+        }
+        /* 全局滚动入场动画 */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-base);
+        }
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 文字逐字渐入动画 */
+        @keyframes textFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 重点文字闪烁强调动画 */
+        @keyframes textShine {
+            0%,100% { color: var(--main-red); }
+            50% { color: #e64040; text-shadow: 0 0 8px rgba(200,22,35,0.4); }
+        }
+        .text-shine {
+            animation: textShine 3s ease-in-out infinite;
+        }
+        /* 列表逐条入场动画 */
+        .list-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: var(--transition-base);
+        }
+        .fade-up.active .list-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .fade-up.active .list-item:nth-child(1) { transition-delay: 0.1s; }
+        .fade-up.active .list-item:nth-child(2) { transition-delay: 0.2s; }
+        .fade-up.active .list-item:nth-child(3) { transition-delay: 0.3s; }
+        .fade-up.active .list-item:nth-child(4) { transition-delay: 0.4s; }
+
+        /* 顶部导航栏 */
+        header {
+            background-color: var(--main-red);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: var(--transition-base);
+        }
+        header.scroll {
+            background-color: var(--dark-red);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .nav-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+        .nav-box a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 22px;
+            font-size: 16px;
+            position: relative;
+            transition: var(--transition-base);
+        }
+        .nav-box a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 8px;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transform: translateX(-50%);
+            transition: var(--transition-base);
+        }
+        .nav-box a:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+        .nav-box a:hover::after {
+            width: 60%;
+        }
+        /* 主体容器 */
+        main {
+            max-width: 1200px;
+            margin: 70px auto 0;
+            padding: 20px;
+        }
+        /* 通用板块样式 + 悬浮动效 + 视差 */
+        section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition-base);
+            position: relative;
+        }
+        section:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: var(--main-red);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            position: relative;
+            animation: textFadeIn 1s ease-out;
+            transition: var(--transition-base);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -2px;
+            width: 80px;
+            height: 2px;
+            background: var(--main-red);
+            transform: translateX(-50%) scaleX(0);
+            transition: var(--transition-base);
+        }
+        section:hover .section-title::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        .sub-title {
+            font-size: 22px;
+            color: var(--text-gray);
+            margin: 25px 0 15px;
+            border-left: 4px solid var(--main-red);
+            padding-left: 12px;
+            animation: textFadeIn 1.2s ease-out;
+            transition: var(--transition-base);
+        }
+        section:hover .sub-title {
+            border-left-width: 6px;
+            padding-left: 16px;
+        }
+        .content-text {
+            font-size: 16px;
+            text-indent: 2em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            animation: textFadeIn 1.4s ease-out;
+            transition: var(--transition-base);
+        }
+        /* 封面板块 + 渐变光影 */
+        .banner {
+            height: 500px;
+            background: linear-gradient(rgba(200,22,35,0.85), rgba(200,22,35,0.85)), url("images/banner_bg.jpg") center/cover no-repeat;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: bannerShine 8s infinite linear;
+        }
+        @keyframes bannerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            animation: textFadeIn 1.2s ease-out;
+        }
+        .banner p {
+            font-size: 20px;
+            margin: 8px 0;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+            animation: textFadeIn 1.5s ease-out;
+        }
+        /* 两列布局 */
+        .two-column {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        .col {
+            flex: 1;
+        }
+        /* 卡片样式 + 高级悬浮+点击回弹 */
+        .card-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            flex: 1;
+            min-width: 260px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-top: 4px solid var(--main-red);
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(200,22,35,0.18);
+            border-top-width: 6px;
+        }
+        .card:active {
+            transform: translateY(0) scale(0.98);
+        }
+        .card h4 {
+            font-size: 18px;
+            color: var(--main-red);
+            margin-bottom: 10px;
+            transition: var(--transition-base);
+        }
+        /* 普通图片容器 + 高级光影动效 */
+        .img-box {
+            width: 100%;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .img-box img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            cursor: zoom-in;
+            transition: var(--transition-base);
+            position: relative;
+            border: 2px solid transparent;
+        }
+        .img-box img:hover {
+            transform: scale(1.03) translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200,22,35,0.25);
+            border-color: rgba(200,22,35,0.3);
+        }
+        .img-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-top: 8px;
+            transition: var(--transition-base);
+        }
+        /* 图片轮播容器 + 淡入淡出切换 */
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 420px;
+            margin: 30px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+        }
+        .carousel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .carousel-img.active {
+            opacity: 1;
+        }
+        /* 轮播左右按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.4);
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            transition: var(--transition-base);
+        }
+        .prev {
+            left: 15px;
+        }
+        .next {
+            right: 15px;
+        }
+        .carousel-btn:hover {
+            background: var(--main-red);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .carousel-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        /* 轮播指示器 */
+        .carousel-indicator {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+        .dot.active {
+            background: var(--main-red);
+            transform: scale(1.2);
+            animation: textShine 2s infinite;
+        }
+        /* 图片放大遮罩层 + 弹出动画 */
+        .mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .mask.show {
+            display: flex;
+            opacity: 1;
+        }
+        .mask img {
+            max-width: 90%;
+            max-height: 90%;
+            cursor: zoom-out;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .mask.show img {
+            transform: scale(1);
+        }
+        /* 底部页脚 */
+        footer {
+            background-color: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            transition: var(--transition-base);
+        }
+        footer:hover {
+            background-color: #222;
+        }
+        /* 全局平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ========== 新增：页面翻页按钮 ========== */
+        .page-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 80px;
+            background: rgba(200,22,35,0.7);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 4px;
+            z-index: 998;
+            transition: var(--transition-base);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .page-btn:hover {
+            background: var(--main-red);
+            transform: translateY(-50%) scale(1.05);
+        }
+        .page-btn:active {
+            transform: translateY(-50%) scale(0.98);
+        }
+        .page-prev {
+            left: 10px;
+        }
+        .page-next {
+            right: 10px;
+        }
+
+        /* ========== 新增：操作提示面板 ========== */
+        .tips-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.75);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.6;
+            z-index: 997;
+            max-width: 260px;
+            transition: var(--transition-base);
+        }
+        .tips-panel:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        .tips-title {
+            color: #ffc800;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav-box a {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+            .two-column {
+                flex-direction: column;
+            }
+            .banner h1 {
+                font-size: 28px;
+            }
+            section {
+                padding: 25px 15px;
+            }
+            .carousel {
+                height: 260px;
+            }
+            .page-btn {
+                width: 40px;
+                height: 60px;
+                font-size: 18px;
+            }
+            .tips-panel {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 图片放大遮罩层 -->
+    <div class="mask" id="mask">
+        <img src="" alt="放大图片" id="bigImg">
+    </div>
+
+    <!-- 页面翻页按钮 -->
+    <button class="page-btn page-prev" id="pagePrev">←</button>
+    <button class="page-btn page-next" id="pageNext">→</button>
+
+    <!-- 操作快捷键提示面板 -->
+    <div class="tips-panel">
+        <div class="tips-title">📌 操作快捷键</div>
+        <div>↑/↓：逐段滚动</div>
+        <div>PageUp/Down：整页翻页</div>
+        <div>Home：返回顶部</div>
+        <div>Esc：关闭放大图片</div>
+        <div>左右箭头：切换板块</div>
+    </div>
+
+    <!-- 顶部导航栏 -->
+    <header id="navHeader">
+        <div class="nav-box">
+            <a href="#banner">首页封面</a>
+            <a href="#background">项目背景</a>
+            <a href="#purpose">目的意义</a>
+            <a href="#research">调研内容</a>
+            <a href="#discovery">核心发现</a>
+            <a href="#perception">实践感悟</a>
+            <a href="#summary">总结展望</a>
+            <a href="#team">团队介绍</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. 首页封面板块 -->
+        <section id="banner" class="banner fade-up">
+            <h1>行走边关：寻访滇西抗战红色遗址</h1>
+            <p>感悟中华民族戍边精神</p>
+            <p>——基于《中国近现代史纲要》课程实践调研汇报</p>
+            <p style="margin-top: 30px;">汇报小组：第11组 | 汇报日期：2026年6月</p>
+        </section>
+
+        <!-- 2. 项目背景板块 -->
+        <section id="background" class="fade-up">
+            <h2 class="section-title">一、项目背景——为何出发？</h2>
+            <div class="img-box">
+                <img src="images/guangzunsi.jpg" alt="保山光尊寺 远征军旧址" class="zoom-img">
+                <p class="img-desc">图：保山市隆阳区光尊寺（中国远征军第87师师部旧址）</p>
+            </div>
+            <h3 class="sub-title">历史坐标：滇西抗战的丰碑</h3>
+            <p class="content-text">
+                滇西抗战是中国正面战场的关键一役，不仅成功收复失地、打通滇缅公路国际生命线，更是中国军队首次在境外大规模反攻并取得全胜的光辉战例，深刻彰显了中华民族不屈不挠的抗争意志。
+            </p>
+            <h3 class="sub-title">调研核心：光尊寺的双重身份</h3>
+            <p class="content-text">
+                本次调研地点为云南省保山市隆阳区光尊寺，这座古朴的古建筑群，同时承载着厚重的铁血记忆。抗战时期，光尊寺是中国远征军第87师师部驻地，也是滇西大反攻的重要指挥中枢，拥有极高的历史研究价值。
+            </p>
+            <h3 class="sub-title">知行合一：从课堂走向现场</h3>
+            <p class="content-text">
+                本次实践是《中国近现代史纲要》课程的深度延伸。我们以“行走边关”为实践路径，将课本理论知识与真实历史现场相结合，让遥远的历史变得触手可及。
+            </p>
+        </section>
+
+        <!-- 3. 项目目的与意义板块 -->
+        <section id="purpose" class="fade-up">
+            <h2 class="section-title">二、项目目的与意义</h2>
+            <h3 class="sub-title">实践核心意义</h3>
+            <div class="two-column">
+                <div class="col">
+                    <p class="content-text">
+                        <strong>跳出课本感知历史</strong>：亲身踏足边关热土，打破对历史的平面化认知，直观感受滇西抗战的艰苦卓绝与军民同心的热忱。
+                    </p>
+                    <p class="content-text">
+                        <strong>铭记历史传承基因</strong>：致敬革命先烈，深化对民族精神与家国使命的认知，引导新时代青年自觉传承和弘扬伟大抗战精神。
+                    </p>
+                </div>
+                <div class="col">
+                    <div class="card-wrap">
+                        <div class="card">
+                            <h4>深化历史认知</h4>
+                            <p>理论结合实地考察，构建立体的历史认知体系。</p>
+                        </div>
+                        <div class="card">
+                            <h4>挖掘红色资源</h4>
+                            <p>整理英雄事迹，感悟军民浴血奋战的民族精神。</p>
+                        </div>
+                        <div class="card">
+                            <h4>提升综合能力</h4>
+                            <p>锻炼调研能力，树立青年家国情怀与责任担当。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 调研内容、方法、流程板块 -->
+        <section id="research" class="fade-up">
+            <h2 class="section-title">三、调研内容、对象、方法与流程</h2>
+            <h3 class="sub-title">调研地点与核心内容</h3>
+            <p class="content-text">
+                调研地点：云南省保山市隆阳区光尊寺（中国远征军第二十集团军司令部旧址）
+            </p>
+            <ul>
+                <li class="list-item">1. 遗存现状考察：记录抗战旧址、浮雕、碑刻的保存与展示现状</li>
+                <li class="list-item">2. 历史脉络梳理：厘清1942-1944年远征军驻军史实与军事职能</li>
+                <li class="list-item">3. 文化传播调研：评估红色教育基地运营模式与社会影响力</li>
+                <li class="list-item">4. 史实人物整理：搜集文献与口述历史，挖掘英雄事迹</li>
+            </ul>
+            <h3 class="sub-title">调研方法与工具</h3>
+            <div class="img-box">
+                <img src="images/team_work.jpg" alt="团队实地调研" class="zoom-img">
+                <p class="img-desc">图：团队成员在光尊寺开展实地踏勘、资料采集工作</p>
+            </div>
+            <div class="card-wrap">
+                <div class="card">
+                    <h4>实地踏勘法</h4>
+                    <p>现场拍照、录像，采集抗战遗迹一手资料。</p>
+                </div>
+                <div class="card">
+                    <h4>文献研究法</h4>
+                    <p>查阅史料、地方史志，核对历史脉络。</p>
+                </div>
+                <div class="card">
+                    <h4>访谈咨询法</h4>
+                    <p>采访工作人员与当地群众，补充历史细节。</p>
+                </div>
+                <div class="card">
+                    <h4>小组研讨法</h4>
+                    <p>汇总资料、剖析问题，凝练精神感悟。</p>
+                </div>
+            </div>
+            <h3 class="sub-title">调研流程与时间线</h3>
+            <ul>
+                <li class="list-item"><strong>准备阶段</strong>：组建团队、研习历史、设计调研提纲</li>
+                <li class="list-item"><strong>实地调研阶段</strong>：现场考察、影像采集、深度访谈</li>
+                <li class="list-item"><strong>整理分析阶段</strong>：资料归档、史实核对、分析现存问题</li>
+                <li class="list-item"><strong>总结汇报阶段</strong>：撰写报告、制作展示材料、完成项目总结</li>
+            </ul>
+        </section>
+
+        <!-- 5. 核心发现与历史价值分析 -->
+        <section id="discovery" class="fade-up">
+            <h2 class="section-title">四、核心发现与历史价值分析</h2>
+            <h3 class="sub-title">核心发现一：完整的边关战地遗存</h3>
+            <div class="img-box">
+                <img src="images/war_map.jpg" alt="滇西缅北反攻战役要图" class="zoom-img">
+                <p class="img-desc">图：1945年滇西缅北反攻战役要图，佐证光尊寺战略地位</p>
+            </div>
+            <!-- 抗战浮雕 -->
+            <div class="img-box">
+                <img src="images/relief.jpg" alt="抗战主题浮雕" class="zoom-img">
+                <p class="img-desc">图：光尊寺内抗战主题浮雕，再现将士浴血奋战场景</p>
+            </div>
+            <!-- 历史碑刻 -->
+            <div class="img-box">
+                <img src="images/stele.jpg" alt="历史碑刻" class="zoom-img">
+                <p class="img-desc">图：遗址内历史碑刻，留存珍贵文字史料</p>
+            </div>
+            <p class="content-text">
+                光尊寺完整保留了滇西抗战时期军事指挥机关的历史风貌，是滇西大反攻中保存完好的边关战地实物遗存。建筑格局具备战时指挥机构特征，寺内碑刻、浮雕、建筑构件直观印证抗战历史轨迹，经史料互证，此地确为远征军第87师师部，承担作战部署、兵员集训、物资统筹等关键任务，是抗战史上重要的历史坐标。
+            </p>
+            <h3 class="sub-title">核心发现二：深厚的红色文化价值</h3>
+            <div class="img-box">
+                <img src="images/sculpture.jpg" alt="军民支援抗战雕塑" class="zoom-img">
+                <p class="img-desc">图：滇西抗战军民支援雕塑，再现全民御侮场景</p>
+            </div>
+            <!-- 老照片轮播区域 -->
+            <h4 style="text-align:center;margin:20px 0;color:var(--main-red);font-size:18px;" class="text-shine">滇西抗战历史老照片</h4>
+            <div class="carousel" id="carousel">
+                <img src="images/old_photo1.jpg" class="carousel-img active" alt="抗战老照片1">
+                <img src="images/old_photo2.jpg" class="carousel-img" alt="抗战老照片2">
+                <img src="images/old_photo3.jpg" class="carousel-img" alt="抗战老照片3">
+                <button class="carousel-btn prev">&lt;</button>
+                <button class="carousel-btn next">&gt;</button>
+                <div class="carousel-indicator">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <ul>
+                <li class="list-item"><strong>完整红色历史脉络</strong>：从战时指挥中枢，到后勤保障基地，再到战后远征中学，形成连贯的红色传承链条。</li>
+                <li class="list-item"><strong>沉浸式实景课堂</strong>：抗战浮雕、旧址、纪念设施再现峥嵘岁月，是优质的红色教育阵地。</li>
+                <li class="list-item"><strong>本土红色文化IP</strong>：古建筑与抗战红色记忆融合，成为滇西特色红色文旅名片。</li>
+            </ul>
+            <h3 class="sub-title">综合价值分析</h3>
+            <div class="two-column">
+                <div class="col">
+                    <p class="content-text">
+                        <strong>历史价值</strong>：中国军队收复国土、捍卫主权的铁证，填补滇西抗战地面指挥遗址研究空白。
+                    </p>
+                    <p class="content-text">
+                        <strong>教育价值</strong>：爱国主义教育活教材，助力历史唯物主义与家国情怀教育。
+                    </p>
+                </div>
+                <div class="col">
+                    <p class="content-text">
+                        <strong>精神价值</strong>：承载边疆军民团结御侮的集体记忆，是弘扬抗战精神、铸牢民族共同体意识的精神源泉。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 实践感悟板块 -->
+        <section id="perception" class="fade-up">
+            <h2 class="section-title">五、实践感悟</h2>
+            <h3 class="sub-title">感悟一：从抽象到具象，历史变得鲜活</h3>
+            <p class="content-text">
+                以往我们对历史的认知局限于课本文字与影像，内容抽象且疏离。本次实地调研让我们走出课堂，沉浸式走进西南边关的烽火岁月。置身历史现场，真切感受到八十余年前战事的残酷，远征军将士浴血奋战的无畏气概直击心灵，冰冷的史料化作有温度的家国故事。
+            </p>
+            <h3 class="sub-title">感悟二：从孤军奋战到全民抗争，凝聚团结力量</h3>
+            <p class="content-text">
+                滇西抗战绝非军队的孤军奋战，而是边疆各族民众众志成城的全民抗争。各族群众、老幼百姓共同以血肉之躯抵御外侮，保山民众踊跃支援前线、保障军需，充分展现了中华儿女风雨同舟的凝聚力，也印证了民族团结是战胜一切艰难险阻的根本力量。
+            </p>
+            <h3 class="sub-title">感悟三：传承抗战精神，勇担青年使命</h3>
+            <p class="content-text">
+                滇西抗战孕育出<strong class="text-shine">不畏强暴、血战到底、坚韧不拔、守土尽责</strong>的伟大抗战精神，这是中华民族永不褪色的精神丰碑。身处和平年代，我们不能忘记先烈的牺牲。作为新时代青年，我们要铭记来路，将爱国情怀转化为勤学笃行的行动，争做有理想、敢担当、能吃苦、肯奋斗的新时代接班人。
+            </p>
+        </section>
+
+        <!-- 7. 项目总结与未来展望板块 -->
+        <section id="summary" class="fade-up">
+            <h2 class="section-title">六、项目总结与未来展望</h2>
+            <h3 class="sub-title">项目总结</h3>
+            <p class="content-text">
+                本次“行走边关”实践活动，实现了课堂理论与实地感悟的深度融合。团队完整梳理了光尊寺的抗战历史脉络，在历史遗迹中感悟家国情怀，全体成员接受了深刻的爱国主义洗礼。此次实践不仅深化了我们对中国近现代史的认知，体悟到抗战精神的内核，更筑牢了中华民族共同体意识，唤醒了新时代青年的使命担当。
+            </p>
+            <h3 class="sub-title">未来展望</h3>
+            <ul>
+                <li class="list-item"><strong>深化研究</strong>：梳理调研成果，撰写研究报告，深挖历史细节，留存红色史料。</li>
+                <li class="list-item"><strong>广泛传播</strong>：依托校园宣讲、新媒体平台，讲述红色故事，赓续红色血脉。</li>
+                <li class="list-item"><strong>持续行动</strong>：将爱国热情转化为学习动力，以实干践行青年责任。</li>
+            </ul>
+            <p class="content-text" style="text-align: center; font-size: 18px; color: var(--main-red); margin-top: 20px;" class="text-shine">
+                铭记历史是为了更好地前行，传承精神是为了勇敢地开创！
+            </p>
+        </section>
+
+        <!-- 8. 团队介绍板块 -->
+        <section id="team" class="fade-up">
+            <h2 class="section-title">七、汇报团队</h2>
+            <p class="content-text" style="text-align: center; font-size: 18px; text-indent: 0;">
+                小组编号：第11组<br>
+                团队成员：角崇锟，张兴莹，赵梦婷，王灿，吴浪，李家祎，张仪琳，宗萍
+            </p>
+            <p class="content-text" style="text-align: center; margin-top: 20px; font-size: 17px; color: var(--text-gray);">
+                铭记历史 · 致敬先烈 · 传承精神 · 开创未来
+            </p>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>行走边关——寻访滇西抗战红色遗址实践调研汇报 | 课堂展示专用</p>
+        <p>© 2026 第11实践小组 版权所有</p>
+    </footer>
+
+    <!-- JS功能：动画+全套交互操控 -->
+    <script>
+        // 所有板块DOM集合（用于翻页切换）
+        const sections = document.querySelectorAll('section');
+        let currentSectionIndex = 0;
+        const sectionCount = sections.length;
+
+        // ========== 1. 图片点击放大 + Esc关闭 ==========
+        const mask = document.getElementById('mask');
+        const bigImg = document.getElementById('bigImg');
+        const zoomImgs = document.querySelectorAll('.zoom-img');
+        // 点击图片放大
+        zoomImgs.forEach(img => {
+            img.addEventListener('click', function(){
+                bigImg.src = this.src;
+                mask.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        // 点击遮罩关闭
+        mask.addEventListener('click', function(){
+            mask.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+        // Esc快捷键关闭放大图
+        document.addEventListener('keydown', function(e){
+            if(e.key === 'Escape' && mask.classList.contains('show')){
+                mask.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // ========== 2. 轮播图功能（淡入淡出+自动播放） ==========
+        const carousel = document.getElementById('carousel');
+        const imgs = carousel.querySelectorAll('.carousel-img');
+        const dots = carousel.querySelectorAll('.dot');
+        const prevBtn = carousel.querySelector('.prev');
+        const nextBtn = carousel.querySelector('.next');
+        let index = 0;
+        let timer = null;
+        function switchImg(i){
+            imgs[index].classList.remove('active');
+            dots[index].classList.remove('active');
+            index = i;
+            imgs[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+        // 轮播按钮
+        prevBtn.addEventListener('click', function(){
+            let i = index - 1;
+            if(i < 0) i = imgs.length - 1;
+            switchImg(i);
+        });
+        nextBtn.addEventListener('click', function(){
+            let i = index + 1;
+            if(i >= imgs.length) i = 0;
+            switchImg(i);
+        });
+        // 指示器点击
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                switchImg(i);
+            });
+        });
+        // 自动轮播
+        function autoPlay(){
+            timer = setInterval(() => {
+                let i = index + 1;
+                if(i >= imgs.length) i = 0;
+                switchImg(i);
+            }, 4500);
+        }
+        autoPlay();
+        carousel.addEventListener('mouseenter', () => clearInterval(timer));
+        carousel.addEventListener('mouseleave', autoPlay);
+
+        // ========== 3. 滚动入场动画 ==========
+        const fadeElems = document.querySelectorAll('.fade-up');
+        function checkScroll(){
+            fadeElems.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                const winH = window.innerHeight;
+                if(rect.top < winH * 0.85){
+                    item.classList.add('active');
+                }
+            });
+            // 记录当前可视板块索引（用于翻页）
+            fadeElems.forEach((item, idx) => {
+                const rect = item.getBoundingClientRect();
+                if(rect.top <= 100 && rect.bottom >= 100){
+                    currentSectionIndex = idx;
+                }
+            });
+        }
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // ========== 4. 导航栏滚动变色 ==========
+        const navHeader = document.getElementById('navHeader');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 80){
+                navHeader.classList.add('scroll');
+            }else{
+                navHeader.classList.remove('scroll');
+            }
+        });
+
+        // ========== 5. 左右翻页按钮（板块切换） ==========
+        const pagePrev = document.getElementById('pagePrev');
+        const pageNext = document.getElementById('pageNext');
+        // 切换到指定板块
+        function goToSection(idx){
+            if(idx < 0) idx = sectionCount - 1;
+            if(idx >= sectionCount) idx = 0;
+            sections[idx].scrollIntoView({behavior: 'smooth'});
+            currentSectionIndex = idx;
+        }
+        pagePrev.addEventListener('click', () => {
+            goToSection(currentSectionIndex - 1);
+        });
+        pageNext.addEventListener('click', () => {
+            goToSection(currentSectionIndex + 1);
+        });
+
+        // ========== 6. 全套键盘快捷键控制 ==========
+        document.addEventListener('keydown', function(e){
+            switch(e.key){
+                case 'ArrowLeft': // 左方向键：上一板块
+                    goToSection(currentSectionIndex - 1);
+                    break;
+                case 'ArrowRight': // 右方向键：下一板块
+                    goToSection(currentSectionIndex + 1);
+                    break;
+                case 'ArrowUp': // 上键：小幅上滚
+                    window.scrollBy({top: -150, behavior: 'smooth'});
+                    break;
+                case 'ArrowDown': // 下键：小幅下滚
+                    window.scrollBy({top: 150, behavior: 'smooth'});
+                    break;
+                case 'PageUp': // 上翻页
+                    window.scrollBy({top: -window.innerHeight * 0.9, behavior: 'smooth'});
+                    break;
+                case 'PageDown': // 下翻页
+                    window.scrollBy({top: window.innerHeight * 0.9, behavior: 'smooth'});
+                    break;
+                case 'Home': // 返回顶部
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                    break;
+            }
+        });
+    </script>
+</body>
+</html>
